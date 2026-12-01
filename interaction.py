@@ -27,9 +27,7 @@ class AtomFieldInteraction:
             )
         if not np.all(np.isfinite(self.transition_dipole)):
             raise ValueError("transition_dipole must contain finite values")
-        #
-        # Need to implement checks for diagonal electric dipoles and magnetic dipoles as well
-        #
+
         if diagonal_electric_dipoles is None:
             diagonal_electric_dipoles = np.zeros((2, 3))
 
