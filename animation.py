@@ -7,8 +7,9 @@ from source import OscillatingCharge
 
 
 class AtomAnimation:
-    def __init__(self, source):
+    def __init__(self, source, atom):
         self.source = source
+        self.atom = atom
 
         self.fig = plt.figure()
         self.ax = self.fig.add_subplot(111, projection="3d")
@@ -17,7 +18,7 @@ class AtomAnimation:
         self.ax.set_ylabel("Y (m)")
         self.ax.set_zlabel("Z (m)")
 
-        self.ax.set_title("Oscillating Point Charge")
+        self.ax.set_title("Oscillating Charge and Atom")
 
     def draw_source(self):
         # Calculate the source trajectory
@@ -47,13 +48,30 @@ class AtomAnimation:
             label="Source charge"
         )
 
+    def draw_atom(self):
+        position = self.atom.position
+
+        self.atom_point = self.ax.scatter(
+            position[0],
+            position[1],
+            position[2],
+            color="blue",
+            s=120,
+            marker="o",
+            label="Atom"
+        )
+
         # Set equal axis scaling
         self.ax.set_box_aspect((1, 1, 1))
 
         self.ax.legend()
 
-    def show(self):
+    def draw_scene(self):
         self.draw_source()
+        self.draw_atom()
+
+    def show(self):
+        self.draw_scene()
 
         self.animation = FuncAnimation(
             self.fig,
