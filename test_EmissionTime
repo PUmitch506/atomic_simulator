@@ -1,0 +1,32 @@
+import numpy as np
+from source import OscillatingCharge
+from field import ElectromagneticField
+
+c = 299792458  # Speed of light in vacuum (m/s)
+
+source = OscillatingCharge(
+    q=1.0,
+    r0=[0, 0, 0],
+    A=[1, 0, 0],
+    omega=2.0
+)
+
+field = ElectromagneticField(
+    source,
+    observation_point=[3, 2, 0]
+)
+
+t = 1.0
+t_e = field.emission_time(t)
+
+print("Observation time:", t)
+print("Emission time:", t_e)
+print("Light travel time:", t - t_e)
+
+R = np.linalg.norm(
+    field.observation_point - source.position(t_e)
+)
+
+residual = t_e + R / c - t
+
+print("Residual:", residual)

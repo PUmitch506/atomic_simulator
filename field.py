@@ -1,5 +1,6 @@
 
 import numpy as np
+from scipy.optimize import brentq
 
 c = 299792458  # Speed of light in vacuum (m/s)
 epsilon_0 = 8.854187817e-12  # Vacuum permittivity (F/m)
@@ -17,8 +18,21 @@ class ElectromagneticField:
             observation_point, dtype=float
         )
 
-    def emission_time(self, t):
-        pass
+    def emission_time(self, t): 
+        #For emission time this is only a place holder estimate utilizing brentq that is
+        #insufficient for more relativistic and complicated trajectories.
+        def equation(t_e):
+            position = self.source.position(t_e)
+            R = np.linalg.norm(self.observation_point - position)
+
+            return t_e + R / c - t
+
+        upper_bound = t
+        lower_bound = t - 2 * np.linalg.norm(
+            self.observation_point - self.source.position(t)
+        ) / c - 1e-9
+
+        return brentq(equation, lower_bound, upper_bound)
 
     def emission_quantities(self, t):
         """Calculate quantities shared by the electric field equations."""
