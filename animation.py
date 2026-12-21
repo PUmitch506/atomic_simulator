@@ -2,6 +2,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
+from matplotlib.lines import Line2D
 
 from source import OscillatingCharge
 from field import ElectromagneticField
@@ -80,7 +81,7 @@ class AtomAnimation:
 
         position = self.atom.position
 
-        display_scale = 1e10
+        display_scale = 1e-9
 
         self.electric_arrow = self.ax.quiver(
         position[0], position[1], position[2],
@@ -94,7 +95,7 @@ class AtomAnimation:
 
         position = self.atom.position
 
-        display_scale = 1e10
+        display_scale = 1e8
 
         self.magnetic_arrow = self.ax.quiver(
             position[0], position[1], position[2],
@@ -108,12 +109,25 @@ class AtomAnimation:
     def draw_scene(self):
         self.draw_source()
         self.draw_atom()
-        
+
         self.electric_arrow = None
         self.magnetic_arrow = None
 
         self.draw_electric_field(0)
         self.draw_magnetic_field(0)
+
+        legend_elements = [
+        Line2D([0], [0], color="red", marker="o",
+               linestyle="None", label="Oscillating Charge"),
+        Line2D([0], [0], color="blue", marker="o",
+               linestyle="None", label="Atom"),
+        Line2D([0], [0], color="green", linewidth=2,
+               label="Electric Field"),
+        Line2D([0], [0], color="purple", linewidth=2,
+               label="Magnetic Field")
+    ]
+
+        self.ax.legend(handles=legend_elements)
 
     def show(self):
         self.draw_scene()
