@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
 from source import OscillatingCharge
+from field import ElectromagneticField
 
 
 class AtomAnimation:
@@ -79,17 +80,40 @@ class AtomAnimation:
 
         position = self.atom.position
 
+        display_scale = 1e10
+
         self.electric_arrow = self.ax.quiver(
         position[0], position[1], position[2],
-        E[0], E[1], E[2],
+        E[0] * display_scale, E[1] * display_scale, E[2] * display_scale,
         color="green",
         label="Electric field"
+        )
+
+    def draw_magnetic_field(self, t):
+        B = self.field.magnetic_field(t)
+
+        position = self.atom.position
+
+        display_scale = 1e10
+
+        self.magnetic_arrow = self.ax.quiver(
+            position[0], position[1], position[2],
+            B[0] * display_scale,
+            B[1] * display_scale,
+            B[2] * display_scale,
+            color="purple",
+            label="Magnetic field"
         )
 
     def draw_scene(self):
         self.draw_source()
         self.draw_atom()
+        
+        self.electric_arrow = None
+        self.magnetic_arrow = None
+
         self.draw_electric_field(0)
+        self.draw_magnetic_field(0)
 
     def show(self):
         self.draw_scene()
@@ -99,6 +123,7 @@ class AtomAnimation:
             (-5, 5),
             (-5, 5)
         ])
+
 
         self.animation = FuncAnimation(
             self.fig,
@@ -113,6 +138,7 @@ class AtomAnimation:
     def update(self, frame):
         t = frame / 30
 
+        # Update source position
         position = self.source.position(t)
 
         self.charge_point._offsets3d = (
@@ -121,4 +147,16 @@ class AtomAnimation:
             [position[2]]
         )
 
-        return self.charge_point
+        # Remove previous electric field arrow
+        if self.electric_arrow is not None:
+            self.electric_arrow.remove()
+
+        # Calculate and draw the new electric field
+        self.draw_electric_field(t)
+
+        # Remove previous magnetic field arrow
+        if self.magnetic_arrow is not None:
+            self.magnetic_arrow.remove()
+
+        # Calculate and draw the new magnetic field
+        self.draw_magnetic_field(t)
