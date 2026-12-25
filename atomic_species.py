@@ -1,3 +1,5 @@
+import numpy as np
+
 class AtomicSpecies:
     def __init__(self, name, mass, nuclear_charge):
         self.name = name
@@ -42,6 +44,16 @@ class Hydrogen(AtomicSpecies):
             (2, 1, 1, -0.5): -3.4014
         }
         
-        # to be filled with actual values for transition dipoles and magnetic moments later
-        self.transition_dipoles = {}
-        self.magnetic_moments = {}
+        self.ground_state = (1, 0, 0, 0.5)
+        self.excited_state = (2, 1, 0, 0.5)
+
+        # Physical constants
+        e = 1.602176634e-19       # Elementary charge (C)
+        a0 = 5.29177210903e-11    # Bohr radius (m)
+
+        # 1s <-> 2p_z electric dipole matrix element (C m)
+        d = (128 * np.sqrt(2) / 243) * e * a0
+
+        self.transition_dipoles = {
+            (self.ground_state, self.excited_state): np.array([0.0, 0.0, d])
+        }
