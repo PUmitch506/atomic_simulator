@@ -1,14 +1,11 @@
-
 import numpy as np
 from scipy.integrate import solve_ivp
 
-hbar = 1.054571817e-34  # Reduced Planck constant (J s)
+hbar = 1.054571817e-34
 
 
 class QuantumDynamics:
-
     def __init__(self, atom, interaction):
-
         self.atom = atom
         self.interaction = interaction
 
@@ -19,13 +16,10 @@ class QuantumDynamics:
         return self.interaction.hamiltonian(t)
 
     def time_derivative(self, t, state):
-
         H = self.hamiltonian(t)
-
         return -1j / hbar * (H @ state)
 
     def evolve(self, t_span, t_eval=None):
-
         solution = solve_ivp(
             fun=self.time_derivative,
             t_span=t_span,
@@ -45,7 +39,6 @@ class QuantumDynamics:
 
     @staticmethod
     def populations(states):
-
         ground_population = np.abs(states[0])**2
         excited_population = np.abs(states[1])**2
 

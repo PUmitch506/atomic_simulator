@@ -39,9 +39,9 @@ class ElectromagneticField:
 
         t_e = self.emission_time(t)
 
-        position = self.source.position(t_e)
-        velocity = self.source.velocity(t_e)
-        acceleration = self.source.acceleration(t_e)
+        position = np.asarray(self.source.position(t_e), dtype=float)
+        velocity = np.asarray(self.source.velocity(t_e), dtype=float)
+        acceleration = np.asarray(self.source.acceleration(t_e), dtype=float)
 
         R_vector = self.observation_point - position
         R_magnitude = np.linalg.norm(R_vector)
