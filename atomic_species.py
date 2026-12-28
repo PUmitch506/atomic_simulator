@@ -1,5 +1,9 @@
 import numpy as np
 
+e = 1.602176634e-19 # Elementary charge (C)
+hbar = 1.054571817e-34
+
+
 class AtomicSpecies:
     def __init__(self, name, mass, nuclear_charge):
         self.name = name
@@ -9,6 +13,13 @@ class AtomicSpecies:
         self.energy_levels = {}
         self.transition_dipoles = {}
         self.magnetic_moments = {}
+
+    def get_omega_0(self, lower_state, upper_state):
+
+        E_lower = self.energy_levels[lower_state] * e
+        E_upper = self.energy_levels[upper_state] * e
+
+        return (E_upper - E_lower) / hbar
 
 def validate_state(state):
     n, l, ml, ms = state
@@ -48,7 +59,6 @@ class Hydrogen(AtomicSpecies):
         self.excited_state = (2, 1, 0, 0.5)
 
         # Physical constants
-        e = 1.602176634e-19       # Elementary charge (C)
         a0 = 5.29177210903e-11    # Bohr radius (m)
 
         # 1s <-> 2p_z electric dipole matrix element (C m)
